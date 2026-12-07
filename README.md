@@ -14,7 +14,7 @@ Aplicación web para administrar albergues de perros y gatos: catálogo de masco
 ## ✨ Funcionalidades
 
 **Para particulares**
-- Registro e inicio de sesión (correo con verificación por código de 6 dígitos, o con Google)
+- Registro e inicio de sesión (correo con verificación por código de 6 dígitos, o con Google *EN CONSTRUCCION*)
 - Catálogo de perros y gatos en adopción con ficha de cada mascota
 - Solicitud de adopción y seguimiento de su estado ("Mis solicitudes")
 - Registro de mascotas propias, con ficha médica y calendario de vacunas
