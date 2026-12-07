@@ -93,10 +93,15 @@ La aplicación se despliega con el `Dockerfile` del repositorio. Las credenciale
 └── Dockerfile                         → imagen para Render
 ```
 
-## 👤 Autor
+## 👥 Equipo
 
-**Alvaro Benjamin Huanca Grimaldez**
-[LinkedIn](https://www.linkedin.com/in/alvaro-huancagb) · [GitHub](https://github.com/xBenyax)
+Proyecto desarrollado en grupo.
+
+| Integrante | Rol |
+|---|---|
+| **Alvaro Benjamin Huanca Grimaldez** · [LinkedIn](https://www.linkedin.com/in/alvaro-huancagb) · [GitHub](https://github.com/xBenyax) | Desarrollo (autor principal del repositorio) |
+| **Jesús Adrian Amador Pacaje** | Diseño y Estructura |
+| **Humberto Fabricio Rodriguez de la Barra** | Documentación |
 
 ## 📄 Créditos
 
