@@ -51,12 +51,14 @@ El contrato de la API (endpoints, parámetros y respuestas) está en [`docs/API_
 
 ## 🔑 Usuarios de demostración
 
-Se crean al importar `database/seed.sql`. Contraseña de ambos: `demo1234`
+Para probar la demo, inicia sesión con estos nombres de usuario (no con el correo). Contraseña de ambos: `demo1234`
 
-| Rol | Correo |
+| Rol | Nombre de usuario |
 |---|---|
-| Particular | demo.particular@example.com |
-| Gestor de albergue | demo.gestor@example.com (código de albergue: `DEMO01`) |
+| Particular | `Demo Particular` |
+| Gestor de albergue | `Demo Gestor` |
+
+El gestor pertenece al "Albergue Demo", cuyo código es `DEMO01`.
 
 ## 🚀 Instalación local
 
