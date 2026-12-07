@@ -2,8 +2,8 @@
 -- Importar DESPUÉS de schema.sql.
 --
 -- Usuarios de prueba (contraseña de ambos: demo1234):
---   Particular -> demo.particular@example.com
---   Gestor     -> demo.gestor@example.com   (código de albergue: DEMO01)
+--   Particular -> nombre de usuario: Demo Particular
+--   Gestor     -> nombre de usuario: Demo Gestor   (código de albergue: DEMO01)
 
 SET FOREIGN_KEY_CHECKS = 0;
 SET NAMES utf8mb4;
