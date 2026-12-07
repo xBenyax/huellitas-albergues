@@ -36,7 +36,8 @@ CREATE TABLE `adopcion` (
   `fecha_inicio_seguimiento` date DEFAULT NULL,
   `fecha_fin_seguimiento` date DEFAULT NULL,
   `id_mascota` int NOT NULL,
-  `id_albergue` int DEFAULT NULL
+  `id_albergue` int DEFAULT NULL,
+  PRIMARY KEY (`id_adopcion`)
 ) ;
 
 
@@ -50,7 +51,8 @@ CREATE TABLE `albergue` (
   `id_albergue` int NOT NULL,
   `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `zona` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `codigo_acceso` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL
+  `codigo_acceso` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id_albergue`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -68,7 +70,8 @@ CREATE TABLE `busqueda` (
   `contacto` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `estado` enum('DESAPARECIDA','RECUPERADA') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'DESAPARECIDA',
   `id_usuario` int NOT NULL,
-  `id_mascota` int NOT NULL
+  `id_mascota` int NOT NULL,
+  PRIMARY KEY (`id_busqueda`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -83,7 +86,8 @@ CREATE TABLE `espacio` (
   `tipo` enum('PERROS','GATOS') COLLATE utf8mb4_unicode_ci NOT NULL,
   `numero` int NOT NULL,
   `capacidad` int NOT NULL,
-  `id_albergue` int NOT NULL
+  `id_albergue` int NOT NULL,
+  PRIMARY KEY (`id_espacio`)
 ) ;
 
 
@@ -101,7 +105,8 @@ CREATE TABLE `mascota` (
   `edad` int NOT NULL,
   `genero` enum('MACHO','HEMBRA') COLLATE utf8mb4_unicode_ci NOT NULL,
   `estado` enum('ACTIVA','TRASPASADA','EN_REGULACION','EN_ADOPCION','ADOPTADA','SEGUIMIENTO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'ACTIVA',
-  `id_usuario` int DEFAULT NULL
+  `id_usuario` int DEFAULT NULL,
+  PRIMARY KEY (`id_mascota`)
 ) ;
 
 
@@ -115,7 +120,8 @@ CREATE TABLE `mascota_adopcion` (
   `id_mascota` int NOT NULL,
   `id_albergue` int NOT NULL,
   `fecha_traspaso` date NOT NULL,
-  `fecha_fin_regulacion` date DEFAULT NULL
+  `fecha_fin_regulacion` date DEFAULT NULL,
+  PRIMARY KEY (`id_mascota`)
 ) ;
 
 -- --------------------------------------------------------
@@ -127,7 +133,8 @@ CREATE TABLE `mascota_adopcion` (
 CREATE TABLE `mascota_rescatada` (
   `id_mascota` int NOT NULL,
   `id_albergue` int NOT NULL,
-  `id_espacio` int NOT NULL
+  `id_espacio` int NOT NULL,
+  PRIMARY KEY (`id_mascota`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -141,7 +148,8 @@ CREATE TABLE `salud` (
   `id_salud` int NOT NULL,
   `tratamientos_vigentes` text COLLATE utf8mb4_unicode_ci,
   `id_mascota` int NOT NULL,
-  `estado` enum('EN_TRATAMIENTO','EN_OBSERVACION','SALUDABLE') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'EN_OBSERVACION'
+  `estado` enum('EN_TRATAMIENTO','EN_OBSERVACION','SALUDABLE') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'EN_OBSERVACION',
+  PRIMARY KEY (`id_salud`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -156,7 +164,8 @@ CREATE TABLE `solicitud_adopcion` (
   `fecha_solicitud` date NOT NULL,
   `estado` enum('PENDIENTE','APROBADA','RECHAZADA') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'PENDIENTE',
   `id_usuario` int NOT NULL,
-  `id_adopcion` int NOT NULL
+  `id_adopcion` int NOT NULL,
+  PRIMARY KEY (`id_solicitud`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -174,7 +183,8 @@ CREATE TABLE `traspaso` (
   `id_mascota_origen` int NOT NULL,
   `id_mascota_destino` int DEFAULT NULL,
   `id_albergue` int NOT NULL,
-  `id_usuario` int DEFAULT NULL
+  `id_usuario` int DEFAULT NULL,
+  PRIMARY KEY (`id_traspaso`)
 ) ;
 
 
@@ -193,7 +203,8 @@ CREATE TABLE `usuario` (
   `id_albergue` int DEFAULT NULL,
   `correo` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `correo_verificado` tinyint(1) NOT NULL DEFAULT '0',
-  `token_verificacion` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `token_verificacion` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`id_usuario`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -205,7 +216,6 @@ CREATE TABLE `usuario` (
 -- Indices de la tabla `adopcion`
 --
 ALTER TABLE `adopcion`
-  ADD PRIMARY KEY (`id_adopcion`),
   ADD UNIQUE KEY `uq_adopcion_mascota` (`id_mascota`),
   ADD KEY `fk_adopcion_albergue2` (`id_albergue`);
 
@@ -213,14 +223,12 @@ ALTER TABLE `adopcion`
 -- Indices de la tabla `albergue`
 --
 ALTER TABLE `albergue`
-  ADD PRIMARY KEY (`id_albergue`),
   ADD UNIQUE KEY `codigo_acceso` (`codigo_acceso`);
 
 --
 -- Indices de la tabla `busqueda`
 --
 ALTER TABLE `busqueda`
-  ADD PRIMARY KEY (`id_busqueda`),
   ADD KEY `fk_busqueda_usuario` (`id_usuario`),
   ADD KEY `fk_busqueda_mascota` (`id_mascota`);
 
@@ -228,28 +236,24 @@ ALTER TABLE `busqueda`
 -- Indices de la tabla `espacio`
 --
 ALTER TABLE `espacio`
-  ADD PRIMARY KEY (`id_espacio`),
   ADD UNIQUE KEY `uq_espacio_albergue_numero` (`id_albergue`,`numero`);
 
 --
 -- Indices de la tabla `mascota`
 --
 ALTER TABLE `mascota`
-  ADD PRIMARY KEY (`id_mascota`),
   ADD KEY `fk_mascota_usuario` (`id_usuario`);
 
 --
 -- Indices de la tabla `mascota_adopcion`
 --
 ALTER TABLE `mascota_adopcion`
-  ADD PRIMARY KEY (`id_mascota`),
   ADD KEY `fk_adopcion_albergue` (`id_albergue`);
 
 --
 -- Indices de la tabla `mascota_rescatada`
 --
 ALTER TABLE `mascota_rescatada`
-  ADD PRIMARY KEY (`id_mascota`),
   ADD KEY `fk_rescatada_albergue` (`id_albergue`),
   ADD KEY `fk_rescatada_espacio` (`id_espacio`);
 
@@ -257,14 +261,12 @@ ALTER TABLE `mascota_rescatada`
 -- Indices de la tabla `salud`
 --
 ALTER TABLE `salud`
-  ADD PRIMARY KEY (`id_salud`),
   ADD KEY `fk_salud_mascota` (`id_mascota`);
 
 --
 -- Indices de la tabla `solicitud_adopcion`
 --
 ALTER TABLE `solicitud_adopcion`
-  ADD PRIMARY KEY (`id_solicitud`),
   ADD UNIQUE KEY `uq_usuario_adopcion` (`id_usuario`,`id_adopcion`),
   ADD KEY `fk_solicitud_adopcion` (`id_adopcion`);
 
@@ -272,7 +274,6 @@ ALTER TABLE `solicitud_adopcion`
 -- Indices de la tabla `traspaso`
 --
 ALTER TABLE `traspaso`
-  ADD PRIMARY KEY (`id_traspaso`),
   ADD KEY `fk_traspaso_origen` (`id_mascota_origen`),
   ADD KEY `fk_traspaso_destino` (`id_mascota_destino`),
   ADD KEY `fk_traspaso_albergue` (`id_albergue`),
@@ -282,7 +283,6 @@ ALTER TABLE `traspaso`
 -- Indices de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  ADD PRIMARY KEY (`id_usuario`),
   ADD UNIQUE KEY `uq_usuario_correo` (`correo`),
   ADD KEY `fk_usuario_albergue` (`id_albergue`),
   ADD KEY `idx_usuario_token` (`token_verificacion`);
@@ -301,13 +301,13 @@ ALTER TABLE `adopcion`
 -- AUTO_INCREMENT de la tabla `albergue`
 --
 ALTER TABLE `albergue`
-  MODIFY `id_albergue` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id_albergue` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `busqueda`
 --
 ALTER TABLE `busqueda`
-  MODIFY `id_busqueda` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_busqueda` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `espacio`
@@ -325,13 +325,13 @@ ALTER TABLE `mascota`
 -- AUTO_INCREMENT de la tabla `salud`
 --
 ALTER TABLE `salud`
-  MODIFY `id_salud` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `id_salud` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `solicitud_adopcion`
 --
 ALTER TABLE `solicitud_adopcion`
-  MODIFY `id_solicitud` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id_solicitud` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `traspaso`
@@ -343,7 +343,7 @@ ALTER TABLE `traspaso`
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id_usuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id_usuario` int NOT NULL AUTO_INCREMENT;
 
 --
 -- Restricciones para tablas volcadas
