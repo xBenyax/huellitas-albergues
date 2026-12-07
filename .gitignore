@@ -1,0 +1,20 @@
+# Credenciales (NUNCA subir)
+.env
+config_db.php
+config_huellitas.php
+api/config_huellitas.php
+
+# Logs y temporales
+*.log
+*.sql.bak
+*.zip
+
+# Dependencias
+vendor/
+node_modules/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
